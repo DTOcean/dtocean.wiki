@@ -1,4 +1,4 @@
-## <a name="aqa"></a>Any Asked Questions
+This page contains a list of answers to questions from the user community.
 
 + [The DTOcean version 1.0.0 installer fails with the message "DTOcean
   installation directory not found!". What do I do?](#aqa000)
