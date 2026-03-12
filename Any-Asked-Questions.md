@@ -9,19 +9,14 @@ This page contains a list of answers to questions from the user community.
   share points/boundaries with a lease area or a cable corridor?](#aqa003)
 + [Can a cable landing point be anywhere within the cable
   corridor, or must it be close to/on a boundary?](#aqa004)
-+ [In the beta.bathymetry table, are we defining the
-  points for the lease area, or the site area? If for the site area, does this
-  table contain points that are inside the cable corridor, or not?](#aqa005)
++ [In the `project.bathymetry` table, are we defining the points for the lease area, or the site area? If for the site area, does this table contain points that are inside the cable corridor, or not?](#aqa005)
 + [Do bathymetry points have to be within the boundary, or
   can they be on the boundary line? Or can we define bathymetry points outside
   of the boundary without issues?](#aqa006)
 + [Does the resolution for the bathymetry data points
   matter (i.e. 12m vs 100m)? Does the resolution have to be constant (i.e. a
   point every 12m)? Do the points have to be in a Grid pattern?](#aqa007)
-+ [In the example database, some geometry data has been
-  inserted as latitude/longitudes (such as site_boundary in beta.site), and
-  other geometry data has been inserted as UTM (such as lease_boundary in
-  beta.site). Is there a reason for this?](#aqa008)
++ [In the example database, some geometry data has been inserted as latitude/longitudes (such as `site_boundary` in `project.site`), and other geometry data has been inserted as UTM (such as `lease_boundary` in `project.site`). Is there a reason for this?](#aqa008)
 
 ---
 
@@ -66,7 +61,7 @@ within your chosen domain.
 
 ---
 
-### <a name="aqa005"></a>In the bathymetry table, are we defining the points for the lease area, or the site area? If for the site area, does this table contain points that are inside the cable corridor, or not?
+### <a name="aqa005"></a>In the `project.bathymetry` table, are we defining the points for the lease area, or the site area? If for the site area, does this table contain points that are inside the cable corridor, or not?
 	
 The bathymetries are defined in four tables. For the lease area these are
 `project.bathymetry` and `project.bathymetry_layer`. For the cable corridor they are
@@ -115,12 +110,12 @@ section of the manual.
 
 ---
 
-### <a name="aqa008"></a>In the example database, some geometry data has been inserted as latitude/longitudes (such as site_boundary in project.site), and other geometry data has been inserted as UTM (such as lease_boundary in project.site). Is there a reason for this?
+### <a name="aqa008"></a>In the example database, some geometry data has been inserted as latitude/longitudes (such as `site_boundary` in `project.site`), and other geometry data has been inserted as UTM (such as `lease_boundary` in `project.site`). Is there a reason for this?
 	
 In general the tools work with a grid based coordinate system (in metres)
 which is local to the array lease area. UTM is the most well known of these
 but any similar projection could be used as long as it is described in the
-beta.site.lease_area_proj4_string column as a valid Proj4 string. 
+`project.site.lease_area_proj4_string` column as a valid Proj4 string. 
 
 Some other values are in lon/lat coordinates to allow referencing outside
 of the local coordinate system. One of these is the site boundary polygon which
