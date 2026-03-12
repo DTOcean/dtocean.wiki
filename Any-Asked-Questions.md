@@ -1,7 +1,5 @@
 This page contains a list of answers to questions from the user community.
 
-+ [The DTOcean version 1.0.0 installer fails with the message "DTOcean
-  installation directory not found!". What do I do?](#aqa000)
 + [I've installed the DTOcean application but I can't access the database. How
   do I install it?](#aqa001)
 + [I'm following the video tutorial \#1 part 3: "Input Preparation", how do I
@@ -24,29 +22,19 @@ This page contains a list of answers to questions from the user community.
   inserted as latitude/longitudes (such as site_boundary in beta.site), and
   other geometry data has been inserted as UTM (such as lease_boundary in
   beta.site). Is there a reason for this?](#aqa008)
-  
-### <a name="aqa000"></a>The DTOcean version 1.0.0 installer fails with the message "DTOcean installation directory not found!". What do I do?
-
-This is a sporadic bug with the installer. Please see [DTOcean Installation Solution](http://www.dataonlygreater.com/latest/professional/2017/02/15/dtocean-installation-solution/)
-for a workaround until the next version is released.
 
 ### <a name="aqa001"></a>I've installed the DTOcean application but I can't access the database. How do I install it?
 
 The database is installed separately to the main DTOcean application and
 requires a PostgreSQL installation. Full instructions can be found in the
-[download](https://setis.ec.europa.eu/dt-ocean/download/file/fid/85). Once the
-archive is unzipped follow the instructions in the
-README_database_installation.txt file.
+[download](https://github.com/DTOcean/dtocean-database/releases/latest). Once the
+archive is unzipped follow the instructions in the INSTALLATION.md file.
 
 ### <a name="aqa002"></a>I'm following the video tutorial \#1 part 3: "Input Preparation", how do I select the "shetland" database example?
 
 The database in the video tutorial is not the same as the database released with
 the tool. For instructions regarding the examples in the final database, please
-see the README_example_data.txt file in the database
-[download](https://setis.ec.europa.eu/dt-ocean/download/file/fid/85).
-
-The video tutorials will be updated in future to include the examples in the
-distributed database.
+see the [README](https://github.com/DTOcean/dtocean-database).
 
 ### <a name="aqa003"></a>Do the lease area, cable corridor and cable landing point have to be contained entirely within a site area? Or can the Site area share points/boundaries with a lease area or a cable corridor?
 
@@ -68,17 +56,15 @@ but the electrical module, for instance, will snap it to the nearest point in
 the filtered bathymetry, so it's probably worth defining it at a known point
 within your chosen domain.
 
-### <a name="aqa005"></a>In the beta.bathymetry table, are we defining the points for the lease area, or the site area? If for the site area, does this table contain points that are inside the cable corridor, or not?
+### <a name="aqa005"></a>In the bathymetry table, are we defining the points for the lease area, or the site area? If for the site area, does this table contain points that are inside the cable corridor, or not?
 	
 The bathymetries are defined in four tables. For the lease area these are
-beta.bathymetry and beta.bathymetry_layer. For the cable corridor they are
-beta.cable_corridor_bathymetry and beta.cable_corridor_bathymetry_layer.
+`project.bathymetry` and `project.bathymetry_layer`. For the cable corridor they are
+`project.cable_corridor_bathymetry` and `project.cable_corridor_bathymetry_layer`.
 
-An explanation of what should be contained in these tables is in section 9.4 of
-the technical manual. Note that there are a lot of repeated and unused columns
-within the database tables. Presently there isn't time to describe everything
-that is and isn't used, but we will endeavour to produce a "map" of the used
-tables and columns in the future.
+An explanation of what should be contained in these tables is in the
+[Data Preparation](https://dtocean.github.io/dtocean/root-v2026.3.2/user/data_preparation.html)
+section of the manual.
 
 ### <a name="aqa006"></a>Do bathymetry points have to be within the boundary, or can they be on the boundary line? Or can we define bathymetry points outside of the boundary without issues?
 	
@@ -109,10 +95,11 @@ which will increase computational time as the area increases.
 The resolution of both grids must be constant and in grid format but the 
 resolution of the lease area and the cable corridor need not match.
 They must have overlapping points, as explained in
-[the previous question](#aqa003). Further information is given in section 9.4
-of the Technical manual.
+[the previous question](#aqa003). Further information is given in the
+[Data Preparation](https://dtocean.github.io/dtocean/root-v2026.3.2/user/data_preparation.html)
+section of the manual.
 
-### <a name="aqa008"></a>In the example database, some geometry data has been inserted as latitude/longitudes (such as site_boundary in beta.site), and other geometry data has been inserted as UTM (such as lease_boundary in beta.site). Is there a reason for this?
+### <a name="aqa008"></a>In the example database, some geometry data has been inserted as latitude/longitudes (such as site_boundary in project.site), and other geometry data has been inserted as UTM (such as lease_boundary in project.site). Is there a reason for this?
 	
 In general the tools work with a grid based coordinate system (in metres)
 which is local to the array lease area. UTM is the most well known of these
@@ -125,4 +112,6 @@ is used to select between different sites and therefore lon/lat coordinates are
 the most appropriate. If not in lon/lat all coordinates should be given in the
 local UTM-like system.
 
-Please refer to section 9.4 of the Technical manual for some further details.	
+Please refer to the
+[Data Preparation](https://dtocean.github.io/dtocean/root-v2026.3.2/user/data_preparation.html)
+section of the manual for some further details.	
