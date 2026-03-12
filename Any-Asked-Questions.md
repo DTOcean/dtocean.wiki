@@ -23,6 +23,8 @@ This page contains a list of answers to questions from the user community.
   other geometry data has been inserted as UTM (such as lease_boundary in
   beta.site). Is there a reason for this?](#aqa008)
 
+---
+
 ### <a name="aqa001"></a>I've installed the DTOcean application but I can't access the database. How do I install it?
 
 The database is installed separately to the main DTOcean application and
@@ -30,11 +32,15 @@ requires a PostgreSQL installation. Full instructions can be found in the
 [download](https://github.com/DTOcean/dtocean-database/releases/latest). Once the
 archive is unzipped follow the instructions in the INSTALLATION.md file.
 
+---
+
 ### <a name="aqa002"></a>I'm following the video tutorial \#1 part 3: "Input Preparation", how do I select the "shetland" database example?
 
 The database in the video tutorial is not the same as the database released with
 the tool. For instructions regarding the examples in the final database, please
 see the [README](https://github.com/DTOcean/dtocean-database).
+
+---
 
 ### <a name="aqa003"></a>Do the lease area, cable corridor and cable landing point have to be contained entirely within a site area? Or can the Site area share points/boundaries with a lease area or a cable corridor?
 
@@ -49,12 +55,16 @@ necessarily have to match that of the lease area bathymetry. The boundary
 definitions just have to demarcate sufficient points in both bathymetries to
 reveal overlapping points.
 
+---
+
 ### <a name="aqa004"></a>Can a cable landing point be anywhere within the cable corridor, or must it be close to/on a boundary?
 
 The landing point does not have to be defined directly on a bathymetry point, 
 but the electrical module, for instance, will snap it to the nearest point in
 the filtered bathymetry, so it's probably worth defining it at a known point
 within your chosen domain.
+
+---
 
 ### <a name="aqa005"></a>In the bathymetry table, are we defining the points for the lease area, or the site area? If for the site area, does this table contain points that are inside the cable corridor, or not?
 	
@@ -65,6 +75,8 @@ The bathymetries are defined in four tables. For the lease area these are
 An explanation of what should be contained in these tables is in the
 [Data Preparation](https://dtocean.github.io/dtocean/root-v2026.3.2/user/data_preparation.html)
 section of the manual.
+
+---
 
 ### <a name="aqa006"></a>Do bathymetry points have to be within the boundary, or can they be on the boundary line? Or can we define bathymetry points outside of the boundary without issues?
 	
@@ -77,7 +89,9 @@ site and device server side filtering works in this manner.
 The server side filtering will also collect points which lie
 coincident to the boundary. It is possible to define bathymetry points that 
 lie outside of the stored lease and cable corridor boundary definitions, but it
-is perhaps inefficient to do so. 
+is perhaps inefficient to do so.
+
+---
 
 ### <a name="aqa007"></a>Does the resolution for the bathymetry data points matter (i.e. 12m vs 100m)? Does the resolution have to be constant (i.e. a point every 12m)? Do the points have to be in a Grid pattern?
 	 
@@ -98,6 +112,8 @@ They must have overlapping points, as explained in
 [the previous question](#aqa003). Further information is given in the
 [Data Preparation](https://dtocean.github.io/dtocean/root-v2026.3.2/user/data_preparation.html)
 section of the manual.
+
+---
 
 ### <a name="aqa008"></a>In the example database, some geometry data has been inserted as latitude/longitudes (such as site_boundary in project.site), and other geometry data has been inserted as UTM (such as lease_boundary in project.site). Is there a reason for this?
 	
